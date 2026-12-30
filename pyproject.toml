@@ -1,0 +1,60 @@
+# Guide (user-friendly):
+# https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+
+# Specification (technical, formal):
+# https://packaging.python.org/en/latest/specifications/pyproject-toml/
+
+
+# Choosing a build backend:
+# https://packaging.python.org/en/latest/tutorials/packaging-projects/#choosing-a-build-backend
+[build-system]
+requires = ["setuptools>=38.3.0", "wheel", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+version_file = "ligerdrp_resources/_version.py"
+version_scheme = "post-release"
+
+[project]
+name = "ligerdrp_resources"
+dynamic = ["version"]
+description = "Extra data resources for the Liger Data Reduction Pipeline (DRP; ligerdrp) and Data Simulator (ligersim)."
+readme = "README.md"
+requires-python = ">=3.14"
+
+authors = [
+  {name = "Bryson Cale", email = "brcale@ucsd.edu" },
+]
+
+maintainers = [
+  {name = "Bryson Cale", email = "brcale@ucsd.edu" },
+]
+
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Topic :: Scientific/Engineering :: Astronomy",
+  # "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+dependencies = [
+  "numpy>=2",
+  "astropy>=7",
+  "requests"
+]
+
+[project.optional-dependencies]
+docs = ["sphinx==9.2.0", "nbsphinx", "pandoc", "sphinx-multiversion", "sphinxawesome-theme"]
+test = ["pytest"]
+
+[project.urls]
+"Documentation" = "https://oirlab.github.io/LigerDRP_Resources/"
+"Source" = "https://github.com/oirlab/LigerDRP_Resources"
+
+[tool.setuptools]
+packages = ["ligerdrp_resources"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--rootdir=."
