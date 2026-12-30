@@ -12,6 +12,7 @@ def _check_tput(waves, tput):
     assert np.all(np.diff(waves) > 0), "Wavelengths must be strictly increasing"
     assert np.all(tput >= 0) and np.all(tput <= 1), "Throughput values must be in [0, 1]"
 
+
 def test_throughput():
     params = [
         ("liger", "img", None),

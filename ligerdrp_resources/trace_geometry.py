@@ -1,12 +1,15 @@
 import os
+
 import numpy as np
 
 from .utils import download_resources
 
+
 __all__ = [
-    'load_ifs_array_mask',
-    'load_ifs_trace_geometry',
+    "load_ifs_array_mask",
+    "load_ifs_trace_geometry",
 ]
+
 
 def load_ifs_array_mask() -> np.ndarray:
     """
@@ -17,16 +20,16 @@ def load_ifs_array_mask() -> np.ndarray:
     arr_mask : np.ndarray
         The lenslet array mask.
     """
-    filepath = os.path.join(download_resources(), 'TraceGeometry', 'arr_mask.npy')
+    filepath = os.path.join(download_resources(), "TraceGeometry", "arr_mask.npy")
     arr_mask = np.load(filepath)
     arr_mask = arr_mask.astype(np.int64)
     return arr_mask
 
 
 def load_ifs_trace_geometry(
-    ifs_mode : str,
-    filter_name : str,
-    resolution : int,
+    ifs_mode: str,
+    filter_name: str,
+    resolution: int,
 ) -> tuple[np.ndarray, np.ndarray]:
     """
     Load the lenslet trace geometry for a given filter and resolution.
@@ -39,7 +42,7 @@ def load_ifs_trace_geometry(
         The name of the filter.
     resolution : int
         The spectral resolution.
-    
+
     Returns
     -------
     x_pix : np.ndarray
@@ -47,17 +50,17 @@ def load_ifs_trace_geometry(
     y_pix : np.ndarray
         The trace positions along the spatial axis (detector rows) in pixels.
     """
-    trace_dir = os.path.join(download_resources(), 'TraceGeometry', ifs_mode.lower())
-    name = f'{filter_name}_{int(resolution)}'
+    trace_dir = os.path.join(download_resources(), "TraceGeometry", ifs_mode.lower())
+    name = f"{filter_name}_{int(resolution)}"
 
     # Slicer files are already in pixels. The low files hold the lower left point of each slice.
-    if ifs_mode.lower() == 'slicer':
-        x_pix = np.loadtxt(os.path.join(trace_dir, name, 'arr_slit_low_y.dat')).astype(np.float32)
-        y_pix = np.loadtxt(os.path.join(trace_dir, name, 'arr_slit_low_x.dat')).astype(np.float32)
+    if ifs_mode.lower() == "slicer":
+        x_pix = np.loadtxt(os.path.join(trace_dir, name, "arr_slit_low_y.dat")).astype(np.float32)
+        y_pix = np.loadtxt(os.path.join(trace_dir, name, "arr_slit_low_x.dat")).astype(np.float32)
         return x_pix, y_pix
 
     # Load the lenslet trace geometry data
-    filepath = os.path.join(trace_dir, f'{name}.csv')
+    filepath = os.path.join(trace_dir, f"{name}.csv")
     data = np.loadtxt(filepath, delimiter=" ")
     file_x_mm = data[:, [4, 6, 8, 10, 12]]
     file_y_mm = data[:, [5, 7, 9, 11, 13]]

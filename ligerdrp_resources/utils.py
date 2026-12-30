@@ -1,24 +1,25 @@
+from concurrent.futures import ThreadPoolExecutor
 import html
 import logging
 import os
 import re
 import shutil
-from concurrent.futures import ThreadPoolExecutor
 
+from astropy.config import get_cache_dir_path
 import numpy as np
 import requests
-from astropy.config import get_cache_dir_path
+
 
 __all__ = [
-    'download_resources',
-    'get_cache_dir',
-    'to_little_endian',
+    "download_resources",
+    "get_cache_dir",
+    "to_little_endian",
 ]
 
 logger = logging.getLogger(__name__)
 
 # Google Drive ID of the folder that holds all resources.
-_GDRIVE_ID = '15vSPi9QRine2F2zhZ7xeSXJF7fMXZdoe'
+_GDRIVE_ID = "15vSPi9QRine2F2zhZ7xeSXJF7fMXZdoe"
 
 # Number of files downloaded at the same time
 Nworkers = 16
@@ -36,10 +37,10 @@ def get_cache_dir() -> str:
     str
         The cache directory. It is not created here.
     """
-    path = os.environ.get('LIGERDRP_CACHE')
+    path = os.environ.get("LIGERDRP_CACHE")
     if path:
         return os.path.expanduser(path)
-    return os.path.join(get_cache_dir_path(), 'ligerdrp_resources')
+    return os.path.join(get_cache_dir_path(), "ligerdrp_resources")
 
 
 def _list_gdrive_folder(folder_id: str) -> list[tuple[str, str, bool]]:
@@ -56,14 +57,20 @@ def _list_gdrive_folder(folder_id: str) -> list[tuple[str, str, bool]]:
     list[tuple[str, str, bool]]
         The Drive ID and name of each entry, and whether it is a folder.
     """
-    response = requests.get('https://drive.google.com/embeddedfolderview', params={'id': folder_id}, timeout=60)
+    response = requests.get(
+        "https://drive.google.com/embeddedfolderview",
+        params={"id": folder_id},
+        timeout=60,
+    )
     response.raise_for_status()
     entries = re.findall(
         r'id="entry-([-\w]+)".*?href="([^"]+)".*?<div class="flip-entry-title">(.*?)</div>',
         response.text,
         flags=re.DOTALL,
     )
-    return [(entry_id, html.unescape(name), '/folders/' in href) for entry_id, href, name in entries]
+    return [
+        (entry_id, html.unescape(name), "/folders/" in href) for entry_id, href, name in entries
+    ]
 
 
 def _download_gdrive_file(file_id: str, path: str) -> None:
@@ -80,16 +87,20 @@ def _download_gdrive_file(file_id: str, path: str) -> None:
     if os.path.isfile(path):
         return
     response = requests.get(
-        'https://drive.google.com/uc', params={'id': file_id, 'export': 'download'}, timeout=60
+        "https://drive.google.com/uc",
+        params={"id": file_id, "export": "download"},
+        timeout=60,
     )
     response.raise_for_status()
     # Google answers with a web page instead of the file when it refuses a download
-    if 'Content-Disposition' not in response.headers:
-        raise RuntimeError(f"Google Drive did not return the file {os.path.basename(path)} (ID {file_id})")
+    if "Content-Disposition" not in response.headers:
+        raise RuntimeError(
+            f"Google Drive did not return the file {os.path.basename(path)} (ID {file_id})",
+        )
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + '.tmp', 'wb') as f:
+    with open(path + ".tmp", "wb") as f:
         f.write(response.content)
-    os.rename(path + '.tmp', path)
+    os.rename(path + ".tmp", path)
 
 
 def download_resources(use_cached: bool = True) -> str:
@@ -111,12 +122,12 @@ def download_resources(use_cached: bool = True) -> str:
     str
         The path to the folder with the resources.
     """
-    path = os.path.join(get_cache_dir(), 'resources')
+    path = os.path.join(get_cache_dir(), "resources")
     if use_cached and os.path.isdir(path):
         return path
 
     # Download under another name, so that an interrupted download is not mistaken for a cached copy
-    partial_path = path + '.partial'
+    partial_path = path + ".partial"
     if not use_cached and os.path.isdir(partial_path):
         shutil.rmtree(partial_path)
     logger.info("Downloading resources from Google Drive to %s", path)
@@ -146,7 +157,7 @@ def download_resources(use_cached: bool = True) -> str:
     return path
 
 
-def to_little_endian(arr : np.ndarray) -> np.ndarray:
+def to_little_endian(arr: np.ndarray) -> np.ndarray:
     """
     Convert an array to little-endian byte order.
 
@@ -165,8 +176,8 @@ def to_little_endian(arr : np.ndarray) -> np.ndarray:
 
     byteorder = arr.dtype.byteorder
 
-    if byteorder == '<' or (byteorder == '=' and np.little_endian):
+    if byteorder == "<" or (byteorder == "=" and np.little_endian):
         return arr
 
-    new_dtype = arr.dtype.newbyteorder('<')
+    new_dtype = arr.dtype.newbyteorder("<")
     return arr.byteswap().view(new_dtype)

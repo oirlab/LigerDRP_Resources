@@ -1,6 +1,8 @@
 import numpy as np
 import pytest
+
 from ligerdrp_resources.trace_geometry import load_ifs_array_mask, load_ifs_trace_geometry
+
 
 def test_arr_mask():
 
@@ -13,8 +15,8 @@ def test_arr_mask():
 def test_ifs_trace_geometry():
 
     x_pix, y_pix = load_ifs_trace_geometry(
-        ifs_mode='lenslet',
-        filter_name='KN2',
+        ifs_mode="lenslet",
+        filter_name="KN2",
         resolution=4000,
     )
 
@@ -29,8 +31,8 @@ def test_ifs_trace_geometry():
 def test_ifs_trace_geometry_slicer():
 
     x_pix, y_pix = load_ifs_trace_geometry(
-        ifs_mode='slicer',
-        filter_name='Kbb',
+        ifs_mode="slicer",
+        filter_name="Kbb",
         resolution=4000,
     )
 
@@ -41,4 +43,4 @@ def test_ifs_trace_geometry_slicer():
 def test_ifs_trace_geometry_missing_points():
 
     with pytest.raises(ValueError):
-        load_ifs_trace_geometry(ifs_mode='lenslet', filter_name='Kbb', resolution=10000)
+        load_ifs_trace_geometry(ifs_mode="lenslet", filter_name="Kbb", resolution=10000)

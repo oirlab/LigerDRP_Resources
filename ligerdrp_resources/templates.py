@@ -2,7 +2,8 @@ import os
 
 from .utils import download_resources
 
-__all__ = ['get_templates_dir']
+
+__all__ = ["get_templates_dir"]
 
 
 def get_templates_dir() -> str:
@@ -14,4 +15,4 @@ def get_templates_dir() -> str:
     str
         The path to the ``Templates`` folder.
     """
-    return os.path.join(download_resources(), 'Templates')
+    return os.path.join(download_resources(), "Templates")

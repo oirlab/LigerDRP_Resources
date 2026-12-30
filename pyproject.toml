@@ -46,6 +46,10 @@ dependencies = [
 
 [project.optional-dependencies]
 docs = ["sphinx==9.2.0", "nbsphinx", "pandoc", "sphinx-multiversion", "sphinxawesome-theme"]
+dev = [
+  "ruff==0.17.8",
+  "pre-commit",
+]
 test = ["pytest"]
 
 [project.urls]
@@ -58,3 +62,54 @@ packages = ["ligerdrp_resources"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--rootdir=."
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [
+  "*.ipynb",
+]
+# Apply the excludes to paths passed explicitly too (editor format-on-save)
+force-exclude = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+docstring-code-format = false
+
+[tool.ruff.lint]
+select = [
+  "E", "W",  # pycodestyle
+  "F",       # pyflakes
+  "I",       # isort
+  "UP",      # pyupgrade
+  "B",       # flake8-bugbear
+  "NPY",     # NumPy-specific
+  "SIM",     # flake8-simplify
+  "C4",      # flake8-comprehensions
+  "COM812",  # trailing comma on multi-line constructs, so ruff explodes them one item per line
+]
+ignore = [
+  "E501",  # line length is handled by the formatter
+  "B905",  # zip() without strict=
+  "NPY002",  # legacy np.random.* calls; switching to Generator changes random streams
+  "C408",  # dict() calls instead of literals
+  "F403",  # star imports
+  "SIM108",  # if-else blocks instead of ternaries
+  "F401",  # unused imports
+  "B007",  # unused loop variables (flags loop indices read after the loop)
+  "SIM118",  # key in dict.keys() instead of key in dict
+  "SIM102",  # nested if statements instead of one combined if
+  "E741",  # variables named l, O or I
+  "SIM105",  # try-except-pass instead of contextlib.suppress
+  "SIM110",  # for loops instead of any()/all() (numba short-circuit loops)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Package __init__ files import in an order that matters (circular imports between subpackages)
+"__init__.py" = ["I001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ligerdrp_resources"]
+force-sort-within-sections = true
+lines-after-imports = 2
