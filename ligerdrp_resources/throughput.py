@@ -8,33 +8,6 @@ from .utils import download_resources
 __all__ = ["load_throughputs"]
 
 
-def load_throughputs(
-    instrument_name: str,
-    instrument_mode: str,
-    ifs_mode: str | None = None,
-) -> tuple[np.ndarray, np.ndarray]:
-    """
-    Load the appropriate throughput samples for this instrument.
-
-    Returns
-    -------
-    waves_tput : np.ndarray
-        The wavelengths in microns where the throughput is sampled.
-    inst_tput : np.ndarray
-        The instrument throughput at each wavelength.
-    """
-    instrument = instrument_name.lower()
-    if instrument == "liger":
-        return _load_liger_throughputs(instrument_mode, ifs_mode)
-    else:
-        raise ValueError(f"Invalid instrument_name {instrument_name=}")
-
-
-###########################
-#### Liger Throughputs ####
-###########################
-
-
 def _get_liger_throughput_filename(instrument_mode: str, ifs_mode: str | None) -> str:
     if instrument_mode.lower() == "img":
         return "liger_imager_tput.txt"
@@ -52,19 +25,19 @@ def _get_liger_throughput_filename(instrument_mode: str, ifs_mode: str | None) -
         raise ValueError(f"Invalid instrument_mode {instrument_mode=}")
 
 
-def _load_liger_throughputs(
+def load_throughputs(
     instrument_mode: str,
-    ifs_mode: str | None,
+    ifs_mode: str | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """
-    Load the Liger throughput curve for the specified modes.
+    Loads the Liger throughput curve for the specified modes.
 
     Parameters
     ----------
     instrument_mode : str
         The instrument mode ('img', 'ifs').
-    ifs_mode : str | None
-        The IFS mode ('slicer', 'lenslet') if instrument_mode is 'ifs'.
+    ifs_mode : str | None, optional
+        The IFS mode ('slicer', 'lenslet'). Required if instrument_mode is 'ifs'.
 
     Returns
     -------

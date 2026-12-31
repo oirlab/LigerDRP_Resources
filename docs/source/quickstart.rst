@@ -29,11 +29,11 @@ These values do **not** include the filter transmission.
     from ligerdrp_resources.throughput import load_throughputs
 
     # Liger imager
-    waves, tput = load_throughputs("liger", "img")
+    waves, tput = load_throughputs("img")
 
     # Liger IFS (slicer or lenslet)
-    waves, tput = load_throughputs("liger", "ifs", "slicer")
-    waves, tput = load_throughputs("liger", "ifs", "lenslet")
+    waves, tput = load_throughputs("ifs", "slicer")
+    waves, tput = load_throughputs("ifs", "lenslet")
 
 Both ``waves`` and ``tput`` are numpy arrays.
 

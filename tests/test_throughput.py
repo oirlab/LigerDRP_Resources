@@ -15,9 +15,9 @@ def _check_tput(waves, tput):
 
 def test_throughput():
     params = [
-        ("liger", "img", None),
-        ("liger", "ifs", "slicer"),
-        ("liger", "ifs", "lenslet"),
+        ("img", None),
+        ("ifs", "slicer"),
+        ("ifs", "lenslet"),
     ]
     for p in params:
         print(f"Testing load_throughputs with parameters: {p}")
@@ -25,7 +25,7 @@ def test_throughput():
         _check_tput(waves, tput)
 
     with pytest.raises(ValueError):
-        load_throughputs("bad", "img")
+        load_throughputs("bad")
 
     with pytest.raises(ValueError):
-        load_throughputs("liger", "ifs")
+        load_throughputs("ifs")
