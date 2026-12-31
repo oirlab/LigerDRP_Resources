@@ -61,7 +61,7 @@ packages = ["ligerdrp_resources"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--rootdir=."
+addopts = "--rootdir=. --durations=0"
 
 [tool.ruff]
 line-length = 100
