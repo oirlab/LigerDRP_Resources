@@ -51,10 +51,11 @@ def _get_liger_psf_filename(
     instrument_mode = instrument_mode.lower()
     if instrument_mode == "img":
         if xdet is not None and ydet is not None:
-            # The detector center (1024, 1024) is at (0, 0) arcsec
+            # The center of the 2048 x 2048 detector is at (0, 0) arcsec. Pixels are counted
+            # from 0, with whole numbers at their centers.
             scale = 0.01  # arcsec/pixel
-            xs = scale * (xdet - 1024)
-            ys = scale * (ydet - 1024)
+            xs = scale * (xdet - 1023.5)
+            ys = scale * (ydet - 1023.5)
         elif xs is None or ys is None:
             xs = 0
             ys = 0
