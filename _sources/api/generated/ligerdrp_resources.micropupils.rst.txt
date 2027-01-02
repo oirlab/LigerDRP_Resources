@@ -1,0 +1,13 @@
+﻿ligerdrp\_resources.micropupils
+===============================
+
+.. automodule:: ligerdrp_resources.micropupils
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      get_micropupil_filename
+      load_micropupil_for_filter
+   

@@ -1,0 +1,12 @@
+﻿ligerdrp\_resources.templates
+=============================
+
+.. automodule:: ligerdrp_resources.templates
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      get_templates_dir
+   

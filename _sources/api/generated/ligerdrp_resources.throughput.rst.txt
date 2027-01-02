@@ -1,0 +1,12 @@
+﻿ligerdrp\_resources.throughput
+==============================
+
+.. automodule:: ligerdrp_resources.throughput
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      load_throughputs
+   

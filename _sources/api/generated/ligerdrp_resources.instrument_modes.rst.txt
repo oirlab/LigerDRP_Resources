@@ -1,0 +1,14 @@
+﻿ligerdrp\_resources.instrument\_modes
+=====================================
+
+.. automodule:: ligerdrp_resources.instrument_modes
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      get_fov
+      make_empty_table
+      make_instrument_modes_table
+   

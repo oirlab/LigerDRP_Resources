@@ -1,0 +1,13 @@
+﻿ligerdrp\_resources.trace\_geometry
+===================================
+
+.. automodule:: ligerdrp_resources.trace_geometry
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      load_ifs_array_mask
+      load_ifs_trace_geometry
+   

@@ -1,0 +1,13 @@
+﻿ligerdrp\_resources.filters
+===========================
+
+.. automodule:: ligerdrp_resources.filters
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      load_filter_transmission_curve
+      load_filters_summary
+   

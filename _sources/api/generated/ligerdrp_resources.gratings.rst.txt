@@ -1,0 +1,12 @@
+﻿ligerdrp\_resources.gratings
+============================
+
+.. automodule:: ligerdrp_resources.gratings
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      load_gratings_summary
+   
